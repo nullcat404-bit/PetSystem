@@ -6,9 +6,17 @@ local Knit = require(ReplicatedStorage.Packages.knit)
 
 local PetClass = require(script.Parent.Parent.Classes.Pet)
 
+type BuyPetRequest = {
+	andThen: (self: BuyPetRequest, onResolved: (success: boolean) -> ()) -> BuyPetRequest,
+	catch: (self: BuyPetRequest, onRejected: (err: unknown) -> ()) -> BuyPetRequest,
+}
+type EggServiceClient = {
+	RequestBuyPet: (self: EggServiceClient, eggId: string) -> BuyPetRequest,
+}
+
 type ControllerProperties = {
 	Player: Player,
-	EggService: any,
+	EggService: EggServiceClient,
 }
 type EggController = typeof(Knit.CreateController(...)) & ControllerProperties
 

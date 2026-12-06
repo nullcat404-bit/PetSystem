@@ -14,11 +14,14 @@ local EggConfig = require(ReplicatedStorage.Config.Data.EggConfig)
 local EggRenderController = Knit.CreateController({ Name = "EggRenderController" })
 
 type Egg = Egg.Egg
+type Trove = typeof(Trove.new())
+type EggController = typeof(require(script.Parent.Parent.EggController))
+type EggOddsUIController = typeof(require(script.Parent.Parent.UI.EggOddsUIController))
 type EggRenderController = typeof(EggRenderController) & {
 	Player: Player,
-	_trove: typeof(Trove.new()),
-	EggController: any,
-	EggOddsUIController: any,
+	_trove: Trove,
+	EggController: EggController,
+	EggOddsUIController: EggOddsUIController,
 }
 
 function EggRenderController:KnitStart()
@@ -48,7 +51,7 @@ function EggRenderController:KnitStart()
 	end
 end
 
-function EggRenderController:onStandFound(stand: Model, eggId: string, callback: (BasePart, any) -> ())
+function EggRenderController:onStandFound(stand: Model, eggId: string, callback: (BasePart, Trove) -> ())
 	local visualStream = Streamable.new(stand, "Base")
 
 	visualStream:Observe(function(basePart, streamTrove)
@@ -58,7 +61,7 @@ function EggRenderController:onStandFound(stand: Model, eggId: string, callback:
 	self._trove:Add(visualStream)
 end
 
-function EggRenderController:RenderEgg(stand: Model, eggId: string, basePart: BasePart, trove: any)
+function EggRenderController:RenderEgg(stand: Model, eggId: string, basePart: BasePart, trove: Trove)
 	local config = EggConfig.eggs[eggId]
 	if not config then
 		return nil
@@ -84,7 +87,7 @@ function EggRenderController:RenderEgg(stand: Model, eggId: string, basePart: Ba
 	return newEgg
 end
 
-function EggRenderController:_setupBuyPrompt(stand: Model, eggId: string, trove: any)
+function EggRenderController:_setupBuyPrompt(stand: Model, eggId: string, trove: Trove)
 	local basePart = stand:FindFirstChild("Base")
 	if not basePart then
 		return

@@ -6,12 +6,11 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local AnimationSequence = {}
 AnimationSequence.__index = AnimationSequence
 
-type self = {}
-export type AnimationSequence = typeof(setmetatable({} :: self, AnimationSequence))
-
 function AnimationSequence.new()
-	local self = setmetatable({} :: self, AnimationSequence) :: any
+	local self = setmetatable({}, AnimationSequence)
 	return self
 end
+
+export type AnimationSequence = typeof(AnimationSequence.new())
 
 return AnimationSequence

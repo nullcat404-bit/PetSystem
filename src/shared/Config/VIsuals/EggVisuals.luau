@@ -1,4 +1,12 @@
-return {
+--!strict
+export type EggVisual = {
+	displayName: string,
+	modelName: string,
+	themeColor: Color3,
+	icon: string,
+}
+
+local EggVisuals: { eggs: { [string]: EggVisual } } = {
 	eggs = {
 		["BasicEgg"] = {
 			displayName = "Basic Egg",
@@ -14,3 +22,5 @@ return {
 		},
 	},
 }
+
+return table.freeze(EggVisuals)

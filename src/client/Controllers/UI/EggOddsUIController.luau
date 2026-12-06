@@ -1,10 +1,17 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterPlayer = game:GetService("StarterPlayer")
 local Knit = require(ReplicatedStorage.Packages.knit)
+local Trove = require(ReplicatedStorage.Packages.trove)
+
+local EggClass = require(StarterPlayer.StarterPlayerScripts.Classes.Egg)
 
 local EggConfig = require(ReplicatedStorage.Config.Data.EggConfig)
 local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
 
 local EggOddsUIController = Knit.CreateController({ Name = "EggOddsUIController" })
+
+type Egg = EggClass.Egg
+type Trove = typeof(Trove.new())
 
 local RARITY_COLORS = {
 	Common = Color3.fromRGB(200, 200, 200),
@@ -68,7 +75,7 @@ local function setupViewportPet(viewportFrame: ViewportFrame, modelTemplate: Mod
 	viewportFrame.LightDirection = Vector3.new(-1, -1, -1)
 end
 
-function EggOddsUIController:BuildOddsUI(eggId: string, eggInstance: any, player: Player, trove: any)
+function EggOddsUIController:BuildOddsUI(eggId: string, egg: Egg, player: Player, trove: Trove)
 	local config = EggConfig.eggs[eggId]
 	if not config then
 		return
@@ -125,19 +132,8 @@ function EggOddsUIController:BuildOddsUI(eggId: string, eggInstance: any, player
 		petFrame.Parent = petsFrame
 	end
 
-	local targetPart = nil
-	if eggInstance.Object:IsA("Model") then
-		targetPart = eggInstance.Object.PrimaryPart or eggInstance.Object:FindFirstChildWhichIsA("BasePart")
-	elseif eggInstance.Object:IsA("BasePart") then
-		targetPart = eggInstance.Object
-	end
-
-	if targetPart then
-		eggHatchGui.Adornee = targetPart
-		eggHatchGui.Parent = player:WaitForChild("PlayerGui")
-	else
-		eggHatchGui.Parent = eggInstance.Object
-	end
+	eggHatchGui.Adornee = egg.Object
+	eggHatchGui.Parent = player:WaitForChild("PlayerGui")
 
 	trove:Add(eggHatchGui)
 end
