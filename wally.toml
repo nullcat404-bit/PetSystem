@@ -1,0 +1,15 @@
+[package]
+name = "nullcat404-bit/pet-system"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+
+[dependencies]
+knit = "sleitnick/knit@1.7.0"
+loader = "sleitnick/loader@2.0.0"
+trove = "sleitnick/trove@1.8.0"
+streamable = "sleitnick/streamable@1.2.4"
+
+
+[server-dependencies]
+ProfileStore = "lm-loleris/profilestore@1.0.3"
