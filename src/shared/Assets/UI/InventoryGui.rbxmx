@@ -94,6 +94,7 @@
             <B>1</B>
           </Color3>
           <bool name="TextScaled">true</bool>
+          <bool name="TextWrapped">true</bool>
           <token name="TextXAlignment">0</token>
         </Properties>
         <Item class="UIStroke" referent="6">
@@ -138,6 +139,7 @@
             <B>0.8784</B>
           </Color3>
           <bool name="TextScaled">true</bool>
+          <bool name="TextWrapped">true</bool>
           <token name="TextXAlignment">1</token>
         </Properties>
         <Item class="UIStroke" referent="8">
@@ -231,6 +233,7 @@
               <B>1</B>
             </Color3>
             <bool name="TextScaled">true</bool>
+            <bool name="TextWrapped">true</bool>
           </Properties>
           <Item class="UIStroke" referent="13">
             <Properties>
@@ -279,6 +282,7 @@
             <B>0.8784</B>
           </Color3>
           <bool name="TextScaled">true</bool>
+          <bool name="TextWrapped">true</bool>
         </Properties>
         <Item class="UIStroke" referent="15">
           <Properties>
