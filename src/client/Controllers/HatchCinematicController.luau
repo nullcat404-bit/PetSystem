@@ -13,6 +13,7 @@ local HUDController = require(script.Parent.UI.HUDController)
 local Interface = require(script.Parent.Parent.Modules.Interface)
 local InventoryUIController = require(script.Parent.UI.InventoryUIController)
 local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
+local PetController = require(script.Parent.PetController)
 local PetModel = require(script.Parent.Parent.Modules.PetModel)
 local PetVisuals = require(ReplicatedStorage.Config.Visuals.PetVisuals)
 
@@ -116,6 +117,7 @@ function HatchCinematicController._setScene(self: HatchCinematicController, isPl
 	EggOddsUIController:SetVisible(not isPlaying)
 	HUDController:SetVisible(not isPlaying)
 	InventoryUIController:SetOpen(false)
+	PetController:SetVisible(not isPlaying)
 	setCharacterVisible(not isPlaying)
 end
 
