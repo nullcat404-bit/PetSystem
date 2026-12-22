@@ -8,7 +8,7 @@ version = "4.0.0"
 dependencies = []
 
 [[package]]
-name = "nullcat404-bit/pet-system"
+name = "shadowkitten/pet-system"
 version = "0.1.0"
 dependencies = [["knit", "sleitnick/knit@1.7.0"], ["loader", "sleitnick/loader@2.0.0"], ["streamable", "sleitnick/streamable@1.2.4"], ["trove", "sleitnick/trove@1.8.0"], ["ProfileStore", "lm-loleris/profilestore@1.0.3"]]
 

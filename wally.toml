@@ -1,5 +1,5 @@
 [package]
-name = "nullcat404-bit/pet-system"
+name = "shadowkitten/pet-system"
 version = "0.1.0"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"

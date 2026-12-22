@@ -1,6 +1,6 @@
 --!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local EggVisuals = require(ReplicatedStorage.Config.VIsuals.EggVisuals)
+local EggVisuals = require(ReplicatedStorage.Config.Visuals.EggVisuals)
 
 local Egg = {}
 Egg.__index = Egg

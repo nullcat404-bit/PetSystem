@@ -4,7 +4,6 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local Knit = require(ReplicatedStorage.Packages.knit)
 
-local PetClass = require(script.Parent.Parent.Classes.Pet)
 
 type BuyPetRequest = {
 	andThen: (self: BuyPetRequest, onResolved: (success: boolean) -> ()) -> BuyPetRequest,
