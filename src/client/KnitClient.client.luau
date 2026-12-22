@@ -1,15 +1,9 @@
-local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Knit = require(ReplicatedStorage.Packages.knit)
-local Loader = require(ReplicatedStorage.Packages.loader)
+local Knit = require(script.Parent.Modules.Knit)
 
-local StarterPlayerScripts = script.Parent
-local Controllers = StarterPlayerScripts:WaitForChild("Controllers")
+for _, module in script.Parent.Controllers:GetDescendants() do
+	if module:IsA("ModuleScript") then
+		Knit.CreateController(require(module))
+	end
+end
 
-Loader.LoadDescendants(Controllers)
-
-Knit.Start()
-	:andThen(function()
-		print("Knit Client initialized")
-	end)
-	:catch(warn)
+Knit.Start({ ServicePromises = false }):catch(warn)

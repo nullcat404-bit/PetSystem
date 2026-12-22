@@ -1,46 +1,26 @@
-local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ServerScriptService = game:GetService("ServerScriptService")
+--!strict
+local Egg = require(script.Parent.Parent.Classes.Egg)
+local Knit = require(script.Parent.Parent.Modules.Knit)
 
-local Knit = require(ReplicatedStorage.Packages.knit)
-
-
-type BuyPetRequest = {
-	andThen: (self: BuyPetRequest, onResolved: (success: boolean) -> ()) -> BuyPetRequest,
-	catch: (self: BuyPetRequest, onRejected: (err: unknown) -> ()) -> BuyPetRequest,
-}
 type EggServiceClient = {
-	RequestBuyPet: (self: EggServiceClient, eggId: string) -> BuyPetRequest,
+	Hatch: (self: EggServiceClient, eggId: string) -> (string?, string?),
 }
 
-type ControllerProperties = {
-	Player: Player,
-	EggService: EggServiceClient,
+local EggController = {
+	Name = "EggController",
 }
-type EggController = typeof(Knit.CreateController(...)) & ControllerProperties
 
-local EggController = Knit.CreateController({ Name = "EggController" })
+export type EggController = typeof(EggController)
 
-function EggController.KnitStart(self: EggController)
-	self.Player = Players.LocalPlayer
+local EggService: EggServiceClient
 
-	self.EggService = Knit.GetService("EggService")
+function EggController.RequestHatch(_self: EggController, egg: Egg.Egg)
+	local petId, problem = EggService:Hatch(egg.Id)
+	print("[EggController]", egg.Id, petId or problem)
 end
 
-function EggController.RequestBuyPet(self: EggController, eggId: string)
-	print("Request buy pet: " .. eggId)
-
-	self.EggService
-		:RequestBuyPet(eggId)
-		:andThen(function(success: boolean)
-			if success then
-				print("Compra exitosa")
-			else
-				warn("El servidor rechazó la compra")
-			end
-		end)
-		:catch(function(err)
-			warn("Error en la comunicación: " .. tostring(err))
-		end)
+function EggController.KnitInit(_self: EggController)
+	EggService = Knit.GetService("EggService")
 end
+
 return EggController

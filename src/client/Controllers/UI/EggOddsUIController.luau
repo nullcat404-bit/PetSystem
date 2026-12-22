@@ -1,141 +1,69 @@
+--!strict
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local StarterPlayer = game:GetService("StarterPlayer")
-local Knit = require(ReplicatedStorage.Packages.knit)
-local Trove = require(ReplicatedStorage.Packages.trove)
 
-local EggClass = require(StarterPlayer.StarterPlayerScripts.Classes.Egg)
-
+local Egg = require(script.Parent.Parent.Parent.Classes.Egg)
 local EggConfig = require(ReplicatedStorage.Config.Data.EggConfig)
+local Interface = require(script.Parent.Parent.Parent.Modules.Interface)
 local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
+local PetModel = require(script.Parent.Parent.Parent.Modules.PetModel)
+local PetRoller = require(ReplicatedStorage.Modules.PetRoller)
+local PetVisuals = require(ReplicatedStorage.Config.Visuals.PetVisuals)
+local UITexts = require(ReplicatedStorage.Config.Visuals.UITexts)
 
-local EggOddsUIController = Knit.CreateController({ Name = "EggOddsUIController" })
+type EggData = EggConfig.EggData
 
-type Egg = EggClass.Egg
-type Trove = typeof(Trove.new())
-
-local RARITY_COLORS = {
-	Common = Color3.fromRGB(200, 200, 200),
-	Uncommon = Color3.fromRGB(50, 205, 50),
-	Rare = Color3.fromRGB(0, 191, 255),
-	Epic = Color3.fromRGB(148, 0, 211),
-	Legendary = Color3.fromRGB(255, 215, 0),
+local EggOddsUIController = {
+	Name = "EggOddsUIController",
+	_panels = {} :: { BillboardGui },
 }
 
-local function setupViewportPet(viewportFrame: ViewportFrame, modelTemplate: Model)
-	viewportFrame:ClearAllChildren()
-	viewportFrame.ZIndex = 10
-	viewportFrame.BackgroundTransparency = 1
+export type EggOddsUIController = typeof(EggOddsUIController)
 
-	local petClone = modelTemplate:Clone()
+local function createPetFrame(egg: EggData, petId: string): Instance
+	local petFrame = Interface.Clone("PetFrame")
+	local color = PetVisuals.rarityColors[PetConfig.pets[petId].rarity]
+	petFrame.Name = petId
 
-	for _, child in ipairs(petClone:GetDescendants()) do
-		if child:IsA("Motor6D") or child:IsA("Humanoid") or child:IsA("Animation") or child:IsA("Animator") then
-			child:Destroy()
-		elseif child:IsA("BillboardGui") or child:IsA("SurfaceGui") or child:IsA("Script") then
-			child:Destroy()
-		elseif child:IsA("BodyMover") or child:IsA("BodyPosition") or child:IsA("BodyGyro") then
-			child:Destroy()
-		end
+	local nameLabel = Interface.GetLabel(petFrame, "PetName")
+	nameLabel.Text = PetVisuals.pets[petId].displayName
+	nameLabel.TextColor3 = color
+	Interface.GetStroke(petFrame, "UIStroke").Color = color
+	Interface.GetLabel(petFrame, "WeightLabel").Text =
+		string.format(UITexts.chance, math.round(PetRoller.GetChance(egg, petId) * 100))
+
+	local viewport = Interface.GetGui(petFrame, "PetViewport")
+	if viewport:IsA("ViewportFrame") then
+		viewport.BackgroundTransparency = 1
+		PetModel.ShowInViewport(viewport, petId)
 	end
-
-	if not petClone.PrimaryPart then
-		petClone.PrimaryPart = petClone:FindFirstChild("HumanoidRootPart")
-			or petClone:FindFirstChildWhichIsA("BasePart")
-	end
-
-	if not petClone.PrimaryPart then
-		petClone:Destroy()
-		return
-	end
-
-	petClone.Parent = viewportFrame
-	petClone:PivotTo(CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(180), 0))
-
-	local cf, size = petClone:GetBoundingBox()
-	local center = cf.Position
-	local maxDim = math.max(size.X, size.Y, size.Z)
-
-	if maxDim <= 0.1 then
-		maxDim = 3
-	end
-
-	local camera = Instance.new("Camera")
-	camera.CameraType = Enum.CameraType.Scriptable
-	camera.FieldOfView = 20
-	camera.Parent = viewportFrame
-
-	local distance = maxDim * 2.2
-	local cameraPosition = center + Vector3.new(distance * 0.7, distance * 0.8, distance * 1.5)
-
-	camera.CFrame = CFrame.lookAt(cameraPosition, center)
-	viewportFrame.CurrentCamera = camera
-
-	viewportFrame.Ambient = Color3.fromRGB(150, 150, 150)
-	viewportFrame.LightColor = Color3.fromRGB(255, 255, 255)
-	viewportFrame.LightDirection = Vector3.new(-1, -1, -1)
+	return petFrame
 end
 
-function EggOddsUIController:BuildOddsUI(eggId: string, egg: Egg, player: Player, trove: Trove)
-	local config = EggConfig.eggs[eggId]
-	if not config then
-		return
+function EggOddsUIController.CreatePanel(self: EggOddsUIController, egg: Egg.Egg): BillboardGui
+	local panel = Interface.Clone("EggHatchGui")
+	assert(panel:IsA("BillboardGui"), "[EggOddsUIController] EggHatchGui is not a BillboardGui")
+
+	local config = EggConfig.eggs[egg.Id]
+	local petsFrame = Interface.GetGui(panel, "Container.PetsFrame")
+	for _, drop in config.hatchablePets do
+		createPetFrame(config, drop.id).Parent = petsFrame
 	end
 
-	local UITemplatesFolder = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("UI")
-	local PetsFolder = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Pets")
+	panel.AlwaysOnTop = false
+	panel.Adornee = egg.Body
+	panel.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	panel.Destroying:Once(function()
+		table.remove(self._panels, table.find(self._panels, panel))
+	end)
+	table.insert(self._panels, panel)
+	return panel
+end
 
-	local eggHatchGui = UITemplatesFolder:WaitForChild("EggHatchGui"):Clone()
-	eggHatchGui.AlwaysOnTop = false
-
-	local petsFrame = eggHatchGui:WaitForChild("Container"):WaitForChild("PetsFrame")
-	local petFrameTemplate = UITemplatesFolder:WaitForChild("PetFrame")
-
-	for _, petData in ipairs(config.hatchablePets) do
-		local petId = petData.id
-		local petInfo = PetConfig.pets[petId]
-
-		if not petInfo then
-			continue
-		end
-
-		local petFrame = petFrameTemplate:Clone()
-		petFrame.Name = petId
-		petFrame.AutomaticSize = Enum.AutomaticSize.None
-
-		local rarityColor = RARITY_COLORS[petInfo.rarity] or Color3.new(1, 1, 1)
-
-		local stroke = petFrame:FindFirstChild("UIStroke")
-		if stroke then
-			stroke.Color = rarityColor
-		end
-
-		local nameLabel = petFrame:FindFirstChild("PetName")
-		if nameLabel then
-			nameLabel.Text = petInfo.displayName
-			nameLabel.TextColor3 = rarityColor
-		end
-
-		local weightLabel = petFrame:FindFirstChild("WeightLabel")
-		if weightLabel then
-			weightLabel.Text = tostring(petData.weight) .. "%"
-		end
-
-		local viewport = petFrame:FindFirstChild("PetViewport")
-		local petModel = PetsFolder:FindFirstChild(petInfo.modelName)
-
-		if viewport and petModel then
-			setupViewportPet(viewport, petModel)
-		else
-			warn("No se encontró el PetViewport o el modelo 3D para:", petInfo.modelName)
-		end
-
-		petFrame.Parent = petsFrame
+function EggOddsUIController.SetVisible(self: EggOddsUIController, visible: boolean)
+	for _, panel in self._panels do
+		panel.Enabled = visible
 	end
-
-	eggHatchGui.Adornee = egg.Object
-	eggHatchGui.Parent = player:WaitForChild("PlayerGui")
-
-	trove:Add(eggHatchGui)
 end
 
 return EggOddsUIController
