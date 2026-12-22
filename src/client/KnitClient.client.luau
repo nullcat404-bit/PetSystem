@@ -1,6 +1,11 @@
-local Knit = require(script.Parent.Modules.Knit)
+local playerScripts = script.Parent
+playerScripts:WaitForChild("Classes")
+playerScripts:WaitForChild("Modules")
+local controllers = playerScripts:WaitForChild("Controllers")
 
-for _, module in script.Parent.Controllers:GetDescendants() do
+local Knit = require(playerScripts.Modules.Knit)
+
+for _, module in controllers:GetDescendants() do
 	if module:IsA("ModuleScript") then
 		Knit.CreateController(require(module))
 	end
