@@ -29,7 +29,7 @@ local eggs: { [string]: EggData } = {
 }
 
 return {
-	promptDistance = 10,
+	promptDistance = 14,
 	hatchDistance = 16,
 	secondsBetweenHatches = 3,
 	eggs = eggs,
