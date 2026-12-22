@@ -19,6 +19,12 @@ function Interface.Clone(name: string): Instance
 	return templates:WaitForChild(name):Clone()
 end
 
+function Interface.CloneScreen(name: string): ScreenGui
+	local screen = Interface.Clone(name)
+	assert(screen:IsA("ScreenGui"), `[Interface] {name} is not a ScreenGui`)
+	return screen
+end
+
 function Interface.GetGui(root: Instance, path: string): GuiObject
 	local gui = find(root, path)
 	assert(gui:IsA("GuiObject"), `[Interface] {path} is not a GuiObject`)
