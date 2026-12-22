@@ -1,33 +1,79 @@
+--!strict
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local ServerScriptService = game:GetService("ServerScriptService")
 
-local Knit = require(ReplicatedStorage.Packages.knit)
-local ProfileLoader = require(ServerScriptService.Services.ProfileLoader)
+local ProfileStore = require(ServerScriptService.ServerPackages.ProfileStore)
 
-type ServiceProperties = {}
+local PlayerDataTemplate = require(ReplicatedStorage.Config.Data.PlayerDataTemplate)
 
-export type PlayerProfile = ProfileLoader.PlayerProfile
+type PlayerData = PlayerDataTemplate.PlayerData
 
-local DataService = {}
+local STORE_NAME = "PlayerStore"
+local LOAD_FAILED_MESSAGE = "Your data could not load, please rejoin."
+local SESSION_ENDED_MESSAGE = "Your data was loaded in another server, please rejoin."
 
-type Attributes = {
-	AxisName: string,
+local LiveStore = ProfileStore.New(STORE_NAME, PlayerDataTemplate)
+local PlayerStore = if RunService:IsStudio() then LiveStore.Mock else LiveStore
+
+type PlayerProfile = typeof(assert(PlayerStore:StartSessionAsync("", {})))
+
+local loadedEvent = Instance.new("BindableEvent")
+
+local DataService = {
+	Name = "DataService",
+	Client = {},
+	PlayerLoaded = loadedEvent.Event,
+	_profiles = {} :: { [Player]: PlayerProfile },
 }
-export type DataService = Attributes & typeof(DataService)
 
-function DataService.GetProfile(self: DataService, player: Player): PlayerProfile?
-	if not ProfileLoader then
-		warn("[DataService] ProfileLoader is not initialized yet.")
-		return nil
-	end
+export type DataService = typeof(DataService)
 
-	local profile = ProfileLoader.getProfile(player)
-
+local function loadPlayer(player: Player)
+	local profile = PlayerStore:StartSessionAsync(tostring(player.UserId), {
+		Cancel = function()
+			return player.Parent ~= Players
+		end,
+	})
 	if not profile then
-		return nil
+		player:Kick(LOAD_FAILED_MESSAGE)
+		return
 	end
 
-	return profile
+	profile:AddUserId(player.UserId)
+	profile:Reconcile()
+	profile.OnSessionEnd:Connect(function()
+		DataService._profiles[player] = nil
+		player:Kick(SESSION_ENDED_MESSAGE)
+	end)
+
+	if player.Parent ~= Players then
+		profile:EndSession()
+		return
+	end
+	DataService._profiles[player] = profile
+	loadedEvent:Fire(player)
 end
 
-return DataService :: DataService
+local function releasePlayer(player: Player)
+	local profile: PlayerProfile? = DataService._profiles[player]
+	if profile then
+		profile:EndSession()
+	end
+end
+
+function DataService.GetData(self: DataService, player: Player): PlayerData?
+	local profile: PlayerProfile? = self._profiles[player]
+	return if profile then profile.Data else nil
+end
+
+function DataService.KnitStart(_self: DataService)
+	Players.PlayerAdded:Connect(loadPlayer)
+	Players.PlayerRemoving:Connect(releasePlayer)
+	for _, player in Players:GetPlayers() do
+		task.spawn(loadPlayer, player)
+	end
+end
+
+return DataService

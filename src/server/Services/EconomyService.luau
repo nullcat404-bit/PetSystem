@@ -1,38 +1,38 @@
+--!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Attributes = require(ReplicatedStorage.Modules.Attributes)
 local DataService = require(script.Parent.DataService)
-local Knit = require(ReplicatedStorage.Packages.knit)
 
 local EconomyService = {
 	Name = "EconomyService",
-	Client = { coins = Knit.CreateProperty(0), gems = Knit.CreateProperty(0) },
+	Client = {},
 }
 
-type currencyType = "coins" | "gems"
 export type EconomyService = typeof(EconomyService)
 
-function EconomyService:KnitStart() end
-
-function EconomyService.SyncEconomyToClient(self: EconomyService, player: Player)
-	local profile = DataService:GetProfile(player)
-	if not profile then
+function EconomyService.AddCoins(_self: EconomyService, player: Player, amount: number)
+	local data = DataService:GetData(player)
+	if not data then
 		return
 	end
-	self.Client.coins:SetFor(player, profile.Data.coins)
-	self.Client.gems:SetFor(player, profile.Data.gems)
+	data.coins += amount
+	player:SetAttribute(Attributes.Coins, data.coins)
 end
 
-function EconomyService.UpdateCurrency(self: EconomyService, player: Player, currencyType: currencyType, amount: number)
-	local profile = DataService:GetProfile(player)
-	print(currencyType)
-	if not profile then
-		return
+function EconomyService.TrySpend(self: EconomyService, player: Player, amount: number): boolean
+	local data = DataService:GetData(player)
+	if not data or data.coins < amount then
+		return false
 	end
-	profile.Data[currencyType] += amount
-
-	self.Client[currencyType]:SetFor(player, profile.Data[currencyType])
+	self:AddCoins(player, -amount)
+	return true
 end
 
-Knit.CreateService(EconomyService)
+function EconomyService.KnitInit(self: EconomyService)
+	DataService.PlayerLoaded:Connect(function(player: Player)
+		self:AddCoins(player, 0)
+	end)
+end
 
 return EconomyService
