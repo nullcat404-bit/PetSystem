@@ -15,8 +15,25 @@
       }
     },
     "StarterPlayer": {
+      "$properties": {
+        "CharacterWalkSpeed": 22
+      },
       "StarterPlayerScripts": {
         "$path": "src/client"
+      }
+    },
+    "Workspace": {
+      "Map": {
+        "$path": "src/workspace/Map.rbxmx"
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "Ambient": [0.55, 0.55, 0.6],
+        "OutdoorAmbient": [0.6, 0.6, 0.65],
+        "Brightness": 2.5,
+        "ClockTime": 14,
+        "GlobalShadows": true
       }
     }
   }
