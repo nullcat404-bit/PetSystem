@@ -1,6 +1,7 @@
 --!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
 local PetVisuals = require(ReplicatedStorage.Config.Visuals.PetVisuals)
 
 local TITLE_NAME = "Title"
@@ -24,6 +25,21 @@ local function isRemoved(instance: Instance): boolean
 	return false
 end
 
+local function writeTitle(title: Instance, petId: string)
+	local rarity = PetConfig.pets[petId].rarity
+	for _, label in title:GetChildren() do
+		if not label:IsA("TextLabel") then
+			continue
+		end
+		if label.Name == "Rarity" then
+			label.Text = rarity
+			label.TextColor3 = PetVisuals.rarityColors[rarity]
+		else
+			label.Text = PetVisuals.pets[petId].displayName
+		end
+	end
+end
+
 function PetModel.Create(petId: string): Model
 	local template = templates:WaitForChild(PetVisuals.pets[petId].modelName)
 	assert(template:IsA("Model"), `[PetModel] {petId} is not a Model`)
@@ -38,6 +54,11 @@ function PetModel.Create(petId: string): Model
 			descendant.CanTouch = false
 			descendant.CanQuery = false
 		end
+	end
+
+	local title = model:FindFirstChild(TITLE_NAME)
+	if title then
+		writeTitle(title, petId)
 	end
 	return model
 end
