@@ -1,0 +1,356 @@
+<roblox version="4">
+  <Item class="ScreenGui" referent="0">
+    <Properties>
+      <string name="Name">InventoryGui</string>
+      <int name="DisplayOrder">1</int>
+      <bool name="Enabled">false</bool>
+      <bool name="ResetOnSpawn">false</bool>
+      <token name="ZIndexBehavior">1</token>
+    </Properties>
+    <Item class="Frame" referent="1">
+      <Properties>
+        <string name="Name">Window</string>
+        <Vector2 name="AnchorPoint">
+          <X>0.5</X>
+          <Y>0.5</Y>
+        </Vector2>
+        <Color3 name="BackgroundColor3">
+          <R>0.098</R>
+          <G>0.098</G>
+          <B>0.1176</B>
+        </Color3>
+        <float name="BackgroundTransparency">0.08</float>
+        <int name="BorderSizePixel">0</int>
+        <UDim2 name="Position">
+          <XS>0.5</XS>
+          <XO>0</XO>
+          <YS>0.5</YS>
+          <YO>0</YO>
+        </UDim2>
+        <UDim2 name="Size">
+          <XS>0.8</XS>
+          <XO>0</XO>
+          <YS>0.75</YS>
+          <YO>0</YO>
+        </UDim2>
+      </Properties>
+      <Item class="UICorner" referent="2">
+        <Properties>
+          <string name="Name">Corner</string>
+          <UDim name="CornerRadius">
+            <S>0</S>
+            <O>16</O>
+          </UDim>
+        </Properties>
+      </Item>
+      <Item class="UIStroke" referent="3">
+        <Properties>
+          <string name="Name">Stroke</string>
+          <token name="ApplyStrokeMode">1</token>
+          <Color3 name="Color">
+            <R>0.1843</R>
+            <G>0.6078</G>
+            <B>1</B>
+          </Color3>
+          <float name="Thickness">3</float>
+        </Properties>
+      </Item>
+      <Item class="UISizeConstraint" referent="4">
+        <Properties>
+          <string name="Name">MaxSize</string>
+          <Vector2 name="MaxSize">
+            <X>620</X>
+            <Y>430</Y>
+          </Vector2>
+        </Properties>
+      </Item>
+      <Item class="TextLabel" referent="5">
+        <Properties>
+          <string name="Name">Title</string>
+          <float name="BackgroundTransparency">1</float>
+          <Font name="FontFace">
+            <Family>
+              <url>rbxasset://fonts/families/FredokaOne.json</url>
+            </Family>
+            <Weight>400</Weight>
+            <Style>Normal</Style>
+          </Font>
+          <UDim2 name="Position">
+            <XS>0</XS>
+            <XO>20</XO>
+            <YS>0</YS>
+            <YO>12</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.3</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>34</YO>
+          </UDim2>
+          <string name="Text">Pets</string>
+          <Color3 name="TextColor3">
+            <R>1</R>
+            <G>1</G>
+            <B>1</B>
+          </Color3>
+          <bool name="TextScaled">true</bool>
+          <token name="TextXAlignment">0</token>
+        </Properties>
+        <Item class="UIStroke" referent="6">
+          <Properties>
+            <string name="Name">Edge</string>
+            <Color3 name="Color">
+              <R>0.098</R>
+              <G>0.098</G>
+              <B>0.1176</B>
+            </Color3>
+            <float name="Thickness">2</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="TextLabel" referent="7">
+        <Properties>
+          <string name="Name">Count</string>
+          <float name="BackgroundTransparency">1</float>
+          <Font name="FontFace">
+            <Family>
+              <url>rbxasset://fonts/families/FredokaOne.json</url>
+            </Family>
+            <Weight>400</Weight>
+            <Style>Normal</Style>
+          </Font>
+          <UDim2 name="Position">
+            <XS>0.45</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>19</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.55</XS>
+            <XO>-70</XO>
+            <YS>0</YS>
+            <YO>22</YO>
+          </UDim2>
+          <string name="Text">0 / 30</string>
+          <Color3 name="TextColor3">
+            <R>0.7882</R>
+            <G>0.8235</G>
+            <B>0.8784</B>
+          </Color3>
+          <bool name="TextScaled">true</bool>
+          <token name="TextXAlignment">1</token>
+        </Properties>
+        <Item class="UIStroke" referent="8">
+          <Properties>
+            <string name="Name">Edge</string>
+            <Color3 name="Color">
+              <R>0.098</R>
+              <G>0.098</G>
+              <B>0.1176</B>
+            </Color3>
+            <float name="Thickness">2</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="TextButton" referent="9">
+        <Properties>
+          <string name="Name">Close</string>
+          <Vector2 name="AnchorPoint">
+            <X>1</X>
+            <Y>0</Y>
+          </Vector2>
+          <bool name="AutoButtonColor">true</bool>
+          <Color3 name="BackgroundColor3">
+            <R>0.898</R>
+            <G>0.2824</G>
+            <B>0.302</B>
+          </Color3>
+          <int name="BorderSizePixel">0</int>
+          <UDim2 name="Position">
+            <XS>1</XS>
+            <XO>-14</XO>
+            <YS>0</YS>
+            <YO>12</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0</XS>
+            <XO>36</XO>
+            <YS>0</YS>
+            <YO>36</YO>
+          </UDim2>
+          <string name="Text"></string>
+        </Properties>
+        <Item class="UICorner" referent="10">
+          <Properties>
+            <string name="Name">Corner</string>
+            <UDim name="CornerRadius">
+              <S>0</S>
+              <O>10</O>
+            </UDim>
+          </Properties>
+        </Item>
+        <Item class="UIStroke" referent="11">
+          <Properties>
+            <string name="Name">Stroke</string>
+            <token name="ApplyStrokeMode">1</token>
+            <Color3 name="Color">
+              <R>0.098</R>
+              <G>0.098</G>
+              <B>0.1176</B>
+            </Color3>
+            <float name="Thickness">3</float>
+          </Properties>
+        </Item>
+        <Item class="TextLabel" referent="12">
+          <Properties>
+            <string name="Name">Label</string>
+            <float name="BackgroundTransparency">1</float>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/FredokaOne.json</url>
+              </Family>
+              <Weight>400</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>8</XO>
+              <YS>0</YS>
+              <YO>6</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>-16</XO>
+              <YS>1</YS>
+              <YO>-12</YO>
+            </UDim2>
+            <string name="Text">X</string>
+            <Color3 name="TextColor3">
+              <R>1</R>
+              <G>1</G>
+              <B>1</B>
+            </Color3>
+            <bool name="TextScaled">true</bool>
+          </Properties>
+          <Item class="UIStroke" referent="13">
+            <Properties>
+              <string name="Name">Edge</string>
+              <Color3 name="Color">
+                <R>0.098</R>
+                <G>0.098</G>
+                <B>0.1176</B>
+              </Color3>
+              <float name="Thickness">2</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="TextLabel" referent="14">
+        <Properties>
+          <string name="Name">Empty</string>
+          <Vector2 name="AnchorPoint">
+            <X>0.5</X>
+            <Y>0.5</Y>
+          </Vector2>
+          <float name="BackgroundTransparency">1</float>
+          <Font name="FontFace">
+            <Family>
+              <url>rbxasset://fonts/families/FredokaOne.json</url>
+            </Family>
+            <Weight>400</Weight>
+            <Style>Normal</Style>
+          </Font>
+          <UDim2 name="Position">
+            <XS>0.5</XS>
+            <XO>0</XO>
+            <YS>0.55</YS>
+            <YO>0</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.7</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>26</YO>
+          </UDim2>
+          <string name="Text">Hatch an egg to get your first pet</string>
+          <Color3 name="TextColor3">
+            <R>0.7882</R>
+            <G>0.8235</G>
+            <B>0.8784</B>
+          </Color3>
+          <bool name="TextScaled">true</bool>
+        </Properties>
+        <Item class="UIStroke" referent="15">
+          <Properties>
+            <string name="Name">Edge</string>
+            <Color3 name="Color">
+              <R>0.098</R>
+              <G>0.098</G>
+              <B>0.1176</B>
+            </Color3>
+            <float name="Thickness">2</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="ScrollingFrame" referent="16">
+        <Properties>
+          <string name="Name">List</string>
+          <token name="AutomaticCanvasSize">2</token>
+          <float name="BackgroundTransparency">1</float>
+          <int name="BorderSizePixel">0</int>
+          <UDim2 name="CanvasSize">
+            <XS>0</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>0</YO>
+          </UDim2>
+          <UDim2 name="Position">
+            <XS>0</XS>
+            <XO>14</XO>
+            <YS>0</YS>
+            <YO>60</YO>
+          </UDim2>
+          <int name="ScrollBarThickness">6</int>
+          <UDim2 name="Size">
+            <XS>1</XS>
+            <XO>-28</XO>
+            <YS>1</YS>
+            <YO>-72</YO>
+          </UDim2>
+        </Properties>
+        <Item class="UIGridLayout" referent="17">
+          <Properties>
+            <string name="Name">Grid</string>
+            <UDim2 name="CellPadding">
+              <XS>0</XS>
+              <XO>12</XO>
+              <YS>0</YS>
+              <YO>12</YO>
+            </UDim2>
+            <UDim2 name="CellSize">
+              <XS>0</XS>
+              <XO>128</XO>
+              <YS>0</YS>
+              <YO>156</YO>
+            </UDim2>
+            <token name="HorizontalAlignment">0</token>
+            <token name="SortOrder">2</token>
+          </Properties>
+        </Item>
+        <Item class="UIPadding" referent="18">
+          <Properties>
+            <string name="Name">Padding</string>
+            <UDim name="PaddingBottom">
+              <S>0</S>
+              <O>6</O>
+            </UDim>
+            <UDim name="PaddingTop">
+              <S>0</S>
+              <O>6</O>
+            </UDim>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

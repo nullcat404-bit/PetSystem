@@ -72,19 +72,20 @@ function PetService.AddPet(_self: PetService, player: Player, petId: string)
 	sendPets(player)
 end
 
-function PetService.ToggleEquip(_self: PetService, player: Player, uid: string)
+function PetService.ToggleEquip(_self: PetService, player: Player, uid: string): boolean
 	local pets = getPets(player)
 	local index = findPet(pets, uid)
 	if not index then
-		return
+		return false
 	end
 
 	local pet = pets[index]
 	if not pet.equipped and countEquipped(pets) >= PetConfig.maxEquipped then
-		return
+		return false
 	end
 	pet.equipped = not pet.equipped
 	sendPets(player)
+	return true
 end
 
 function PetService.Release(_self: PetService, player: Player, uid: string)
@@ -114,10 +115,8 @@ function PetService.Client.GetPets(_self: unknown, player: Player): { OwnedPet }
 	return getPets(player)
 end
 
-function PetService.Client.ToggleEquip(_self: unknown, player: Player, uid: unknown)
-	if typeof(uid) == "string" then
-		PetService:ToggleEquip(player, uid)
-	end
+function PetService.Client.ToggleEquip(_self: unknown, player: Player, uid: unknown): boolean
+	return typeof(uid) == "string" and PetService:ToggleEquip(player, uid)
 end
 
 function PetService.Client.Release(_self: unknown, player: Player, uid: unknown)

@@ -11,6 +11,7 @@ local EggVisuals = require(ReplicatedStorage.Config.Visuals.EggVisuals)
 local HatchVisuals = require(ReplicatedStorage.Config.Visuals.HatchVisuals)
 local HUDController = require(script.Parent.UI.HUDController)
 local Interface = require(script.Parent.Parent.Modules.Interface)
+local InventoryUIController = require(script.Parent.UI.InventoryUIController)
 local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
 local PetModel = require(script.Parent.Parent.Modules.PetModel)
 local PetVisuals = require(ReplicatedStorage.Config.Visuals.PetVisuals)
@@ -114,6 +115,7 @@ function HatchCinematicController._setScene(self: HatchCinematicController, isPl
 	ProximityPromptService.Enabled = not isPlaying
 	EggOddsUIController:SetVisible(not isPlaying)
 	HUDController:SetVisible(not isPlaying)
+	InventoryUIController:SetOpen(false)
 	setCharacterVisible(not isPlaying)
 end
 

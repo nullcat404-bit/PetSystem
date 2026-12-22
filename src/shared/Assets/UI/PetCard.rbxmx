@@ -1,0 +1,277 @@
+<roblox version="4">
+  <Item class="TextButton" referent="0">
+    <Properties>
+      <string name="Name">PetCard</string>
+      <bool name="AutoButtonColor">true</bool>
+      <Color3 name="BackgroundColor3">
+        <R>0.1725</R>
+        <G>0.1804</G>
+        <B>0.2196</B>
+      </Color3>
+      <int name="BorderSizePixel">0</int>
+      <string name="Text"></string>
+    </Properties>
+    <Item class="UICorner" referent="1">
+      <Properties>
+        <string name="Name">Corner</string>
+        <UDim name="CornerRadius">
+          <S>0</S>
+          <O>12</O>
+        </UDim>
+      </Properties>
+    </Item>
+    <Item class="UIStroke" referent="2">
+      <Properties>
+        <string name="Name">Stroke</string>
+        <token name="ApplyStrokeMode">1</token>
+        <Color3 name="Color">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <float name="Thickness">3</float>
+      </Properties>
+    </Item>
+    <Item class="ViewportFrame" referent="3">
+      <Properties>
+        <string name="Name">PetViewport</string>
+        <float name="BackgroundTransparency">1</float>
+        <UDim2 name="Position">
+          <XS>0</XS>
+          <XO>8</XO>
+          <YS>0</YS>
+          <YO>8</YO>
+        </UDim2>
+        <UDim2 name="Size">
+          <XS>1</XS>
+          <XO>-16</XO>
+          <YS>0</YS>
+          <YO>84</YO>
+        </UDim2>
+      </Properties>
+    </Item>
+    <Item class="TextLabel" referent="4">
+      <Properties>
+        <string name="Name">PetName</string>
+        <float name="BackgroundTransparency">1</float>
+        <Font name="FontFace">
+          <Family>
+            <url>rbxasset://fonts/families/FredokaOne.json</url>
+          </Family>
+          <Weight>400</Weight>
+          <Style>Normal</Style>
+        </Font>
+        <UDim2 name="Position">
+          <XS>0</XS>
+          <XO>6</XO>
+          <YS>0</YS>
+          <YO>94</YO>
+        </UDim2>
+        <UDim2 name="Size">
+          <XS>1</XS>
+          <XO>-12</XO>
+          <YS>0</YS>
+          <YO>22</YO>
+        </UDim2>
+        <string name="Text"></string>
+        <Color3 name="TextColor3">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <bool name="TextScaled">true</bool>
+      </Properties>
+      <Item class="UIStroke" referent="5">
+        <Properties>
+          <string name="Name">Edge</string>
+          <Color3 name="Color">
+            <R>0.098</R>
+            <G>0.098</G>
+            <B>0.1176</B>
+          </Color3>
+          <float name="Thickness">2</float>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="TextLabel" referent="6">
+      <Properties>
+        <string name="Name">Multiplier</string>
+        <float name="BackgroundTransparency">1</float>
+        <Font name="FontFace">
+          <Family>
+            <url>rbxasset://fonts/families/FredokaOne.json</url>
+          </Family>
+          <Weight>400</Weight>
+          <Style>Normal</Style>
+        </Font>
+        <UDim2 name="Position">
+          <XS>0</XS>
+          <XO>6</XO>
+          <YS>0</YS>
+          <YO>117</YO>
+        </UDim2>
+        <UDim2 name="Size">
+          <XS>1</XS>
+          <XO>-12</XO>
+          <YS>0</YS>
+          <YO>17</YO>
+        </UDim2>
+        <string name="Text"></string>
+        <Color3 name="TextColor3">
+          <R>1</R>
+          <G>0.8471</G>
+          <B>0.2902</B>
+        </Color3>
+        <bool name="TextScaled">true</bool>
+      </Properties>
+      <Item class="UIStroke" referent="7">
+        <Properties>
+          <string name="Name">Edge</string>
+          <Color3 name="Color">
+            <R>0.098</R>
+            <G>0.098</G>
+            <B>0.1176</B>
+          </Color3>
+          <float name="Thickness">2</float>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="TextLabel" referent="8">
+      <Properties>
+        <string name="Name">Equipped</string>
+        <float name="BackgroundTransparency">1</float>
+        <Font name="FontFace">
+          <Family>
+            <url>rbxasset://fonts/families/FredokaOne.json</url>
+          </Family>
+          <Weight>400</Weight>
+          <Style>Normal</Style>
+        </Font>
+        <UDim2 name="Position">
+          <XS>0</XS>
+          <XO>6</XO>
+          <YS>0</YS>
+          <YO>136</YO>
+        </UDim2>
+        <UDim2 name="Size">
+          <XS>1</XS>
+          <XO>-12</XO>
+          <YS>0</YS>
+          <YO>16</YO>
+        </UDim2>
+        <string name="Text">Equipped</string>
+        <Color3 name="TextColor3">
+          <R>0.4275</R>
+          <G>1</G>
+          <B>0.5529</B>
+        </Color3>
+        <bool name="TextScaled">true</bool>
+        <bool name="Visible">false</bool>
+      </Properties>
+      <Item class="UIStroke" referent="9">
+        <Properties>
+          <string name="Name">Edge</string>
+          <Color3 name="Color">
+            <R>0.098</R>
+            <G>0.098</G>
+            <B>0.1176</B>
+          </Color3>
+          <float name="Thickness">2</float>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="TextButton" referent="10">
+      <Properties>
+        <string name="Name">Release</string>
+        <Vector2 name="AnchorPoint">
+          <X>1</X>
+          <Y>0</Y>
+        </Vector2>
+        <bool name="AutoButtonColor">true</bool>
+        <Color3 name="BackgroundColor3">
+          <R>0.898</R>
+          <G>0.2824</G>
+          <B>0.302</B>
+        </Color3>
+        <int name="BorderSizePixel">0</int>
+        <UDim2 name="Position">
+          <XS>1</XS>
+          <XO>-5</XO>
+          <YS>0</YS>
+          <YO>5</YO>
+        </UDim2>
+        <UDim2 name="Size">
+          <XS>0</XS>
+          <XO>26</XO>
+          <YS>0</YS>
+          <YO>26</YO>
+        </UDim2>
+        <string name="Text"></string>
+      </Properties>
+      <Item class="UICorner" referent="11">
+        <Properties>
+          <string name="Name">Corner</string>
+          <UDim name="CornerRadius">
+            <S>0</S>
+            <O>8</O>
+          </UDim>
+        </Properties>
+      </Item>
+      <Item class="UIStroke" referent="12">
+        <Properties>
+          <string name="Name">Stroke</string>
+          <token name="ApplyStrokeMode">1</token>
+          <Color3 name="Color">
+            <R>0.098</R>
+            <G>0.098</G>
+            <B>0.1176</B>
+          </Color3>
+          <float name="Thickness">3</float>
+        </Properties>
+      </Item>
+      <Item class="TextLabel" referent="13">
+        <Properties>
+          <string name="Name">Label</string>
+          <float name="BackgroundTransparency">1</float>
+          <Font name="FontFace">
+            <Family>
+              <url>rbxasset://fonts/families/FredokaOne.json</url>
+            </Family>
+            <Weight>400</Weight>
+            <Style>Normal</Style>
+          </Font>
+          <UDim2 name="Position">
+            <XS>0</XS>
+            <XO>8</XO>
+            <YS>0</YS>
+            <YO>6</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>1</XS>
+            <XO>-16</XO>
+            <YS>1</YS>
+            <YO>-12</YO>
+          </UDim2>
+          <string name="Text">X</string>
+          <Color3 name="TextColor3">
+            <R>1</R>
+            <G>1</G>
+            <B>1</B>
+          </Color3>
+          <bool name="TextScaled">true</bool>
+        </Properties>
+        <Item class="UIStroke" referent="14">
+          <Properties>
+            <string name="Name">Edge</string>
+            <Color3 name="Color">
+              <R>0.098</R>
+              <G>0.098</G>
+              <B>0.1176</B>
+            </Color3>
+            <float name="Thickness">2</float>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
