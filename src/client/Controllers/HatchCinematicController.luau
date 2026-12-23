@@ -16,6 +16,8 @@ local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
 local PetController = require(script.Parent.PetController)
 local PetModel = require(script.Parent.Parent.Modules.PetModel)
 local PetVisuals = require(ReplicatedStorage.Config.Visuals.PetVisuals)
+local SoundConfig = require(ReplicatedStorage.Config.Visuals.SoundConfig)
+local SoundPlayer = require(ReplicatedStorage.Modules.SoundPlayer)
 
 type Egg = Egg.Egg
 
@@ -63,6 +65,7 @@ local function shakeEgg(egg: Egg)
 	for shake = 1, HatchVisuals.shakes do
 		local side = if shake % 2 == 0 then 1 else -1
 		local angle = math.rad(HatchVisuals.shakeDegrees * shake) * side
+		SoundPlayer.Play(SoundConfig.eggShake, 1 + SoundConfig.eggShakeStep * (shake - 1))
 		tweenNumber(angle, HatchVisuals.shakeTween, function(value)
 			egg:Tilt(value)
 		end)
@@ -138,6 +141,8 @@ function HatchCinematicController.Play(self: HatchCinematicController, egg: Egg,
 	TweenService:Create(flash, HatchVisuals.flashTween, { BackgroundTransparency = 1 }):Play()
 	egg:SetVisible(false)
 	burst(egg)
+	SoundPlayer.Play(SoundConfig.eggBreak)
+	SoundPlayer.Play(SoundConfig.reveals[PetConfig.pets[petId].rarity])
 
 	local pet = PetModel.CreateWithoutTitle(petId)
 	growPet(pet, egg.RestCFrame)
