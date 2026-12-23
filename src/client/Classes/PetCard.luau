@@ -42,6 +42,10 @@ function PetCard.SetEquipped(self: PetCard, isEquipped: boolean)
 	self.Button.LayoutOrder = if isEquipped then 0 else 1
 end
 
+function PetCard.IsEquipped(self: PetCard): boolean
+	return Interface.GetLabel(self.Button, "Equipped").Visible
+end
+
 function PetCard.OnRelease(self: PetCard, callback: () -> ())
 	local button = Interface.GetButton(self.Button, "Release")
 	local label = Interface.GetLabel(button, "Label")

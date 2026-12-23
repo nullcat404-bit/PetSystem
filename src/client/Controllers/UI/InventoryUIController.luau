@@ -8,6 +8,8 @@ local Knit = require(script.Parent.Parent.Parent.Modules.Knit)
 local PetCard = require(script.Parent.Parent.Parent.Classes.PetCard)
 local PetConfig = require(ReplicatedStorage.Config.Data.PetConfig)
 local PlayerDataTemplate = require(ReplicatedStorage.Config.Data.PlayerDataTemplate)
+local SoundConfig = require(ReplicatedStorage.Config.Visuals.SoundConfig)
+local SoundPlayer = require(ReplicatedStorage.Modules.SoundPlayer)
 local UITexts = require(ReplicatedStorage.Config.Visuals.UITexts)
 
 type OwnedPet = PlayerDataTemplate.OwnedPet
@@ -32,12 +34,16 @@ local PetService: PetServiceClient
 local function createCard(pet: OwnedPet, parent: Instance): PetCard.PetCard
 	local card = PetCard.new(pet.petId, parent)
 	card.Button.Activated:Connect(function()
-		if not PetService:ToggleEquip(pet.uid) then
+		local wasEquipped = card:IsEquipped()
+		if PetService:ToggleEquip(pet.uid) then
+			SoundPlayer.Play(if wasEquipped then SoundConfig.unequip else SoundConfig.equip)
+		else
 			HUDController:ShowMessage(UITexts.teamFull)
 		end
 	end)
 	card:OnRelease(function()
 		PetService:Release(pet.uid)
+		SoundPlayer.Play(SoundConfig.release)
 	end)
 	return card
 end
@@ -76,9 +82,11 @@ end
 
 function InventoryUIController.KnitStart(self: InventoryUIController)
 	HUDController:GetPetsButton().Activated:Connect(function()
+		SoundPlayer.Play(SoundConfig.click)
 		self:SetOpen(not self._gui.Enabled)
 	end)
 	Interface.GetButton(self._gui, "Window.Close").Activated:Connect(function()
+		SoundPlayer.Play(SoundConfig.click)
 		self:SetOpen(false)
 	end)
 	self._gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
